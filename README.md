@@ -1,15 +1,15 @@
-REST API Performance Testing Suite - Apache JMeter
+# REST API Performance Testing Suite - Apache JMeter
 
-Project Overview
+## Project Overview
 Comprehensive performance testing of RESTful API endpoints using Apache JMeter, covering all CRUD operations (Create, Read, Update, Delete) with focus on JSON validation and concurrent load handling.
 
-API Tested
-JSONPlaceholder API - A free fake REST API for testing and prototyping  
+## API Tested
+**JSONPlaceholder API** - A free fake REST API for testing and prototyping  
 Base URL: https://jsonplaceholder.typicode.com
 
-Test Scenarios
+## Test Scenarios
 
-1. GET Single Resource
+### 1. GET Single Resource
 - **Endpoint:** `/posts/1`
 - **Method:** GET
 - **Concurrent Users:** 20
@@ -17,7 +17,7 @@ Test Scenarios
 - **Total Requests:** 200
 - **Validations:** Response time < 1000ms
 
-2. GET All Resources (List)
+### 2. GET All Resources (List)
 - **Endpoint:** `/posts`
 - **Method:** GET
 - **Concurrent Users:** 15
@@ -25,7 +25,7 @@ Test Scenarios
 - **Total Requests:** 75
 - **Validations:** Response contains `userId`, Size > 5KB
 
-3. POST - Create Resource
+### 3. POST - Create Resource
 - **Endpoint:** `/posts`
 - **Method:** POST
 - **Concurrent Users:** 10
@@ -35,7 +35,7 @@ Test Scenarios
 - **Validations:** Status code 201 (Created)
 - **Note:** Experienced ~50% error rate due to API rate limiting under concurrent load
 
-4. PUT - Update Resource
+### 4. PUT - Update Resource
 - **Endpoint:** `/posts/1`
 - **Method:** PUT
 - **Concurrent Users:** 10
@@ -44,7 +44,7 @@ Test Scenarios
 - **Request Body:** Updated JSON data
 - **Validations:** Status code 200
 
-5. DELETE - Remove Resource
+### 5. DELETE - Remove Resource
 - **Endpoint:** `/posts/1`
 - **Method:** DELETE
 - **Concurrent Users:** 10
@@ -52,15 +52,15 @@ Test Scenarios
 - **Total Requests:** 50
 - **Validations:** Status code 200
 
-Technical Implementation
+## Technical Implementation
 
-HTTP Methods Tested
+### HTTP Methods Tested
 - GET (retrieve data)
 - POST (create data)
 - PUT (update data)
 - DELETE (remove data)
 
-Key Features
+### Key Features
 - **HTTP Header Management:** Content-Type: application/json
 - **Request Body Configuration:** JSON payload formatting
 - **Response Assertions:** Status code validation
@@ -68,22 +68,22 @@ Key Features
 - **Size Assertions:** Response size validation
 - **JSON Assertions:** Data structure verification
 
-Listeners Used
+### Listeners Used
 1. **View Results Tree** - Individual request/response analysis
 2. **Aggregate Report** - Comprehensive performance metrics
 3. **Summary Report** - High-level test summary
 4. **Assertion Results** - Validation failure tracking
 
-Test Results Summary
+## Test Results Summary
 
 - **Total API Operations:** 5 (GET, GET All, POST, PUT, DELETE)
 - **Total Requests Executed:** 425+
 - **Overall Error Rate:** ~11%
 - **Key Finding:** POST operations showed higher error rate (~50%) under concurrent load, indicating API rate limiting behavior - this demonstrates real-world API stress testing scenarios
 
-Learning Outcomes
+## Learning Outcomes
 
-Skills Demonstrated
+### Skills Demonstrated
 - REST API performance testing methodology
 - JSON request/response handling
 - HTTP methods implementation (GET, POST, PUT, DELETE)
@@ -93,13 +93,13 @@ Skills Demonstrated
 - Performance bottleneck identification
 - Real-world API behavior analysis under stress
 
-Key Insights
+### Key Insights
 - Successfully identified API rate limiting behavior through concurrent testing
 - Demonstrated ability to configure and validate different HTTP methods
 - Analyzed performance metrics to understand API response characteristics
 - Documented realistic error scenarios that occur in production environments
 
-Project Structure
+## Project Structure
 ```
 jmeter-api-performance-testing/
 ├── api-performance-test.jmx     # JMeter test plan
@@ -111,25 +111,25 @@ jmeter-api-performance-testing/
 └── README.md                    # Project documentation
 ```
 
-How to Run
+## How to Run
 
-Prerequisites
+### Prerequisites
 - Apache JMeter 5.6+ installed
 - Internet connection (to access JSONPlaceholder API)
 
-Steps
+### Steps
 1. Download and install Apache JMeter
 2. Clone this repository
 3. Open `api-performance-test.jmx` in JMeter
 4. Click the green Play button (▶️) to run the test
 5. View results in the configured Listeners
 
-Running from Command Line
+### Running from Command Line
 ```bash
 jmeter -n -t api-performance-test.jmx -l results.jtl -e -o report/
 ```
 
-Key Differences from Web Testing
+## Key Differences from Web Testing
 
 | Aspect | Web Testing | API Testing |
 |--------|-------------|-------------|
@@ -140,7 +140,7 @@ Key Differences from Web Testing
 | Body Data | Form data | JSON/XML payloads |
 | Response | HTML/CSS | Structured data (JSON) |
 
-Real-World Applications
+## Real-World Applications
 
 This testing approach is applicable to:
 - Microservices API validation
@@ -150,7 +150,7 @@ This testing approach is applicable to:
 - Load capacity planning
 - Production readiness assessment
 
-Error Analysis
+## Error Analysis
 
 Encountered errors were primarily in POST operations, which is expected behavior when:
 - API implements rate limiting
@@ -162,12 +162,10 @@ This demonstrates realistic production scenarios and the importance of:
 - Handling API rate limits gracefully
 - Designing for concurrent request handling
 
-Author
-
+## Author
 Fariya Islam
 
-Date
-
+## Date
 February 2026
 
 ---
